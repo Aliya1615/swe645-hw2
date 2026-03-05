@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>Personal Portfolio</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <!-- W3.CSS -->
+  <link rel="stylesheet" href="https://www.w3schools.com/w3css/5/w3.css" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Montserrat" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css" />
+
+  <style>
+    body, h1,h2,h3,h4,h5,h6 { font-family: "Montserrat", sans-serif; }
+    body { font-size: 18px; }
+
+    /* ✅ AI MESH GRADIENT BACKGROUND */
+    body.w3-black {
+      position: relative;
+      background: #05060a;
+      overflow-x: hidden;
+    }
+
+    body.w3-black::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(650px circle at 12% 18%, rgba(0, 255, 208, 0.22), transparent 55%),
+        radial-gradient(700px circle at 85% 22%, rgba(140, 120, 255, 0.26), transparent 58%),
+        radial-gradient(750px circle at 55% 85%, rgba(255, 90, 200, 0.15), transparent 60%),
+        radial-gradient(600px circle at 30% 75%, rgba(90, 200, 255, 0.14), transparent 55%),
+        radial-gradient(900px circle at 60% 45%, rgba(255, 255, 255, 0.05), transparent 60%),
+        linear-gradient(180deg, rgba(0,0,0,0.55), rgba(0,0,0,0.65));
+      filter: saturate(110%) contrast(110%);
+      transform: translate3d(0,0,0);
+      animation: meshMove 16s ease-in-out infinite;
+    }
+
+    @keyframes meshMove {
+      0%   { transform: translate3d(0, 0, 0) scale(1); }
+      50%  { transform: translate3d(-18px, 12px, 0) scale(1.03); }
+      100% { transform: translate3d(0, 0, 0) scale(1); }
+    }
+
+    body.w3-black::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      opacity: 0.06;
+      background-image:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.7' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='.28'/%3E%3C/svg%3E");
+    }
+
+    /* ✅ Mouse-follow glow */
+    .cursor-glow {
+      position: fixed;
+      left: 0;
+      top: 0;
+      width: 480px;
+      height: 480px;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 1;
+      transform: translate(-50%, -50%);
+      background: radial-gradient(circle, rgba(0,255,208,0.18), rgba(140,120,255,0.12), transparent 60%);
+      filter: blur(24px);
+      opacity: 0.75;
+      transition: opacity 0.2s ease;
+      mix-blend-mode: screen;
+    }
+
+    /* Sidebar */
+    .w3-sidebar { width: 120px; background: rgba(34,34,34,0.92); backdrop-filter: blur(6px); z-index: 3; }
+    #main { margin-left: 120px; position: relative; z-index: 4; }
+    @media only screen and (max-width: 600px) { #main { margin-left: 0; } }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      border-radius: 18px;
+      background: linear-gradient(135deg, rgba(24,24,24,0.86), rgba(8,8,8,0.86));
+      border: 1px solid rgba(255,255,255,0.10);
+      box-shadow: 0 20px 70px rgba(0,0,0,0.45);
+      z-index: 4;
+    }
+
+    #particles {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      opacity: 0.55;
+    }
+
+    .hero-content { position: relative; z-index: 1; padding-top: 10px; }
+
+    .w3-jumbo { font-size: 64px !important; }
+    .w3-large { font-size: 22px !important; }
+
+    /* Chips */
+    .chip {
+      display: inline-block;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.14);
+      background: rgba(255,255,255,0.06);
+      margin: 8px 8px 0 0;
+      font-size: 1.02rem;
+      color: #dcdcdc;
+    }
+
+    /* Tech chips (projects) */
+    .chip-sm {
+      display: inline-block;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.12);
+      background: rgba(255,255,255,0.05);
+      margin: 6px 6px 0 0;
+      font-size: 0.95rem;
+      color: #dcdcdc;
+    }
+
+    /* Career Profile Button */
+    .primary-btn {
+      display: inline-block;
+      padding: 14px 20px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.16);
+      background: rgba(255,255,255,0.09);
+      color: #fff;
+      text-decoration: none;
+      margin-top: 18px;
+      font-size: 1.05rem;
+      transition: 0.2s ease;
+    }
+    .primary-btn:hover {
+      transform: translateY(-2px);
+      background: rgba(255,255,255,0.13);
+    }
+
+    /* Profile image */
+    .profile-wrap {
+      display: inline-block;
+      border-radius: 50%;
+      padding: 7px;
+      background: rgba(255,255,255,0.10);
+      box-shadow: 0 0 22px rgba(255,255,255,0.10);
+    }
+    .profile-large {
+      width: 220px;
+      max-width: 78vw;
+      border-radius: 50%;
+      border: 4px solid rgba(0,0,0,0.85);
+      box-shadow: 0 14px 35px rgba(0,0,0,0.50);
+      display: block;
+    }
+
+    /* Section cards */
+    .section-card {
+      border-radius: 18px;
+      border: 1px solid rgba(255,255,255,0.10);
+      background: rgba(255,255,255,0.05);
+      padding: 26px;
+      box-shadow: 0 18px 60px rgba(0,0,0,0.35);
+      z-index: 4;
+    }
+
+    .soft-hr {
+      width: 240px;
+      border: 0;
+      height: 2px;
+      background: linear-gradient(90deg, rgba(255,255,255,0.0), rgba(255,255,255,0.28), rgba(255,255,255,0.0));
+      margin: 14px 0 22px 0;
+      opacity: 0.85;
+    }
+
+    /* ✅ Bigger project cards */
+    .project-card {
+      border-radius: 18px;
+      border: 1px solid rgba(255,255,255,0.10);
+      background: rgba(255,255,255,0.055);
+      padding: 22px;
+      height: 100%;
+      box-shadow: 0 14px 40px rgba(0,0,0,0.35);
+    }
+    .project-card h4 { color: #f1f1f1; margin: 10px 0 8px; font-size: 1.35rem; }
+    .project-card p { color: #cfcfcf; margin: 0; font-size: 1.08rem; line-height: 1.55; }
+
+    /* Experience */
+    .experience-role { font-weight: bold; color: #ffffff; margin: 0; font-size: 1.2rem; }
+    .experience-company { color: #cccccc; font-size: 1.05rem; margin-top: 8px; }
+    ul { margin-top: 14px; }
+    ul li { margin-bottom: 12px; color: #e0e0e0; line-height: 1.7; font-size: 1.05rem; }
+
+    .experience-img {
+      width: 100%;
+      max-width: 360px;
+      border-radius: 16px;
+      border: 1px solid rgba(255,255,255,0.12);
+      display: block;
+      margin: 14px auto 22px auto;
+      box-shadow: 0 14px 40px rgba(0,0,0,0.40);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      body.w3-black::before { animation: none; }
+      .cursor-glow { display: none; }
+    }
+
+    /* ✅ (ADDED) Publications styling — only additions */
+    .pub-item {
+      border-radius: 16px;
+      border: 1px solid rgba(255,255,255,0.10);
+      background: rgba(255,255,255,0.05);
+      padding: 18px;
+      box-shadow: 0 12px 34px rgba(0,0,0,0.28);
+      margin-top: 14px;
+    }
+    .pub-title {
+      color: #f1f1f1;
+      font-size: 1.18rem;
+      font-weight: 700;
+      line-height: 1.35;
+      margin: 0;
+    }
+    .pub-venue {
+      color: #cfcfcf;
+      margin-top: 8px;
+      font-size: 1.02rem;
+    }
+    .pub-link {
+      display: inline-block;
+      margin-top: 12px;
+      color: #ffffff;
+      text-decoration: none;
+      border: 1px solid rgba(255,255,255,0.14);
+      background: rgba(255,255,255,0.06);
+      padding: 10px 14px;
+      border-radius: 999px;
+      transition: 0.2s ease;
+      font-size: 1rem;
+    }
+    .pub-link:hover {
+      transform: translateY(-2px);
+      background: rgba(255,255,255,0.10);
+    }
+  </style>
+</head>
+
+<body class="w3-black">
+
+<div class="cursor-glow" id="cursorGlow"></div>
+
+<!-- Sidebar -->
+<nav class="w3-sidebar w3-bar-block w3-small w3-hide-small w3-center">
+  <a href="#" class="w3-bar-item w3-button w3-padding-large w3-black">
+    <i class="fa fa-home w3-xxlarge"></i><p>HOME</p>
+  </a>
+  <a href="#about" class="w3-bar-item w3-button w3-padding-large w3-hover-black">
+    <i class="fa fa-user w3-xxlarge"></i><p>ABOUT</p>
+  </a>
+  <a href="#projects" class="w3-bar-item w3-button w3-padding-large w3-hover-black">
+    <i class="fa fa-briefcase w3-xxlarge"></i><p>PROJECTS</p>
+  </a>
+  <a href="#experience" class="w3-bar-item w3-button w3-padding-large w3-hover-black">
+    <i class="fa fa-suitcase w3-xxlarge"></i><p>EXPERIENCE</p>
+  </a>
+
+  <!-- ✅ (ADDED) Publications link in sidebar -->
+  <a href="#publications" class="w3-bar-item w3-button w3-padding-large w3-hover-black">
+    <i class="fa fa-book w3-xxlarge"></i><p>PUBLICATIONS</p>
+  </a>
+
+  <a href="survey.html" class="w3-bar-item w3-button w3-padding-large w3-hover-black">
+    <i class="fa fa-list w3-xxlarge"></i><p>SURVEY</p>
+  </a>
+  <a href="#contact" class="w3-bar-item w3-button w3-padding-large w3-hover-black">
+    <i class="fa fa-envelope w3-xxlarge"></i><p>CONTACT</p>
+  </a>
+</nav>
+
+<!-- Page Content -->
+<div class="w3-padding-large" id="main">
+
+  <!-- HERO -->
+  <header class="w3-container w3-padding-32 w3-center hero">
+    <canvas id="particles"></canvas>
+
+    <div class="hero-content">
+      <h1 class="w3-jumbo"><span class="w3-hide-small">I'm</span> Aliya Kouser Rafiulla</h1>
+
+      <p class="w3-large">
+        MS CS Student | Machine Learning & AI Researcher | Python · SQL · Java | Cybersecurity
+      </p>
+
+      <div>
+        <span class="chip">AI/ML</span>
+        <span class="chip">Data Science</span>
+        <span class="chip">Backend Systems</span>
+        <span class="chip">Cybersecurity</span>
+        <span class="chip">Cloud Computing</span>
+        <span class="chip">NLP</span>
+        <span class="chip">Computer Vision</span>
+        <span class="chip">DevOps</span>
+        <span class="chip">Distributed Systems</span>
+        <span class="chip">Networks</span>
+        <span class="chip">Algorithms</span>
+      </div>
+
+      <div>
+        <a class="primary-btn"
+           href="https://drive.google.com/file/d/1xEt99Kp71kIxcyE4Am5vqqLJlQS3suQB/view?usp=sharing"
+           target="_blank" rel="noreferrer">
+          <i class="fa fa-download"></i> Career Profile (PDF)
+        </a>
+      </div>
+
+      <div style="margin-top:22px;">
+        <span class="profile-wrap">
+          <img src="assets/img/profile.jpg" class="profile-large" alt="Profile Photo">
+        </span>
+      </div>
+    </div>
+  </header>
+
+  <!-- ABOUT -->
+  <div class="w3-content w3-padding-64 w3-text-grey" id="about">
+    <div class="section-card">
+      <h2 class="w3-text-light-grey">About Me</h2>
+      <hr class="soft-hr">
+
+      <p style="font-size: 1.25rem; color: #eaeaea; line-height: 1.75;">
+        I am a Master’s student in Computer Science at George Mason University with strong academic and hands-on
+        experience in Artificial Intelligence, Machine Learning, and Data Science.
+      </p>
+
+      <p style="font-size: 1.25rem; color: #eaeaea; line-height: 1.75;">
+        I have worked on AI-driven cybersecurity systems, agricultural ML solutions, and research publications,
+        including IEEE conferences and international journals. I am passionate about ethical AI, secure systems,
+        and solving real-world problems through intelligent technology.
+      </p>
+    </div>
+  </div>
+
+  <!-- ✅ PROJECTS (NO BUTTONS) -->
+  <div class="w3-content w3-padding-64" id="projects">
+    <div class="section-card">
+      <h2 class="w3-text-light-grey">Projects</h2>
+      <hr class="soft-hr">
+
+      <p class="w3-text-grey" style="font-size:1.12rem;">
+        Highlighted work across cybersecurity, AI/ML, backend systems, and software development.
+      </p>
+
+      <!-- Row 1 (2 per row) -->
+      <div class="w3-row-padding" style="margin-top:12px;">
+        <div class="w3-half w3-margin-bottom">
+          <div class="project-card">
+            <i class="fa fa-shield w3-xxlarge w3-text-white"></i>
+            <h4>Secure AgenticAI</h4>
+            <p><b>AI-Driven Cybersecurity Compliance & Threat Mitigation</b> (Ongoing)</p>
+
+            <div style="margin-top:10px;">
+              <span class="chip-sm">Agentic AI</span>
+              <span class="chip-sm">NIST</span>
+              <span class="chip-sm">Threat Detection</span>
+              <span class="chip-sm">Network Monitoring</span>
+              <span class="chip-sm">Dashboards</span>
+              <span class="chip-sm">Ticketing/SLA</span>
+            </div>
+
+            <ul>
+              <li>AI agent for real-time NIST compliance assessment and issue tracking.</li>
+              <li>Automated ticket system: categorization, assignment, SLA tracking.</li>
+              <li>Network agent to analyze traffic, detect vulnerabilities, initiate mitigation.</li>
+              <li>Real-time dashboard aggregating logs, tickets, and security events.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="w3-half w3-margin-bottom">
+          <div class="project-card">
+            <i class="fa fa-leaf w3-xxlarge w3-text-white"></i>
+            <h4>Agri Guard</h4>
+            <p>
+              <b>Harnessing Machine Learning to Prevent Agricultural Distress</b><br>
+              <span style="color:#cfcfcf;">Nov 2023 – Apr 2024 · JSS Academy of Technical Education, Bangalore, India</span>
+            </p>
+
+            <div style="margin-top:10px;">
+              <span class="chip-sm">Machine Learning</span>
+              <span class="chip-sm">YOLO</span>
+              <span class="chip-sm">CNN</span>
+              <span class="chip-sm">Computer Vision</span>
+              <span class="chip-sm">Detection</span>
+              <span class="chip-sm">Classification</span>
+            </div>
+
+            <ul>
+              <li>Built tools for animal intrusion detection and crop disease identification.</li>
+              <li>Implemented YOLO for real-time intrusion detection for wildlife threats.</li>
+              <li>Used CNNs for leaf disease identification for early diagnosis & intervention.</li>
+              <li>Improved crop security and reduced losses to support economic stability.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Row 2 -->
+      <div class="w3-row-padding">
+        <div class="w3-half w3-margin-bottom">
+          <div class="project-card">
+            <i class="fa fa-database w3-xxlarge w3-text-white"></i>
+            <h4>Fitness Management System</h4>
+            <p>
+              <b>SQL + HTML</b><br>
+              <span style="color:#cfcfcf;">Sep 2023 – Jan 2024 · Bangalore, India</span>
+            </p>
+
+            <div style="margin-top:10px;">
+              <span class="chip-sm">SQL</span>
+              <span class="chip-sm">HTML</span>
+              <span class="chip-sm">CRUD</span>
+              <span class="chip-sm">Database Design</span>
+              <span class="chip-sm">Access Control</span>
+            </div>
+
+            <ul>
+              <li>Developed software to manage customer–staff relationship effectively.</li>
+              <li>Stored records for customers, staff privileges, and gym services.</li>
+              <li>Enabled access, modification, and deletion of records securely.</li>
+              <li>Demonstrated full-stack skills and structured problem-solving.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="w3-half w3-margin-bottom">
+          <div class="project-card">
+            <i class="fa fa-android w3-xxlarge w3-text-white"></i>
+            <h4>Tic Tac Toe (Android)</h4>
+            <p>
+              <b>Android Studio</b><br>
+              <span style="color:#cfcfcf;">Aug 2023 – Oct 2023 · JSS Academy of Technical Education, Bangalore, India</span>
+            </p>
+
+            <div style="margin-top:10px;">
+              <span class="chip-sm">Android Studio</span>
+              <span class="chip-sm">Java</span>
+              <span class="chip-sm">Minimax</span>
+              <span class="chip-sm">AI Opponent</span>
+              <span class="chip-sm">UI/UX</span>
+              <span class="chip-sm">Responsive Layout</span>
+            </div>
+
+            <ul>
+              <li>Designed intuitive UI with responsive layouts across devices.</li>
+              <li>Implemented single-player (AI) and two-player modes.</li>
+              <li>Integrated Minimax algorithm for strategic single-player gameplay.</li>
+              <li>Highlighted Android dev + UI design + logical game mechanics.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Row 3 -->
+      <div class="w3-row-padding">
+        <div class="w3-col s12">
+          <div class="project-card">
+            <i class="fa fa-heartbeat w3-xxlarge w3-text-white"></i>
+            <h4>Real-Time Heart Rate Monitoring System</h4>
+            <p>
+              <b>Arduino + OLED Display</b><br>
+              <span style="color:#cfcfcf;">Apr 2023 – Jul 2023 · JSS Academy of Technical Education, Bangalore, India</span>
+            </p>
+
+            <div style="margin-top:10px;">
+              <span class="chip-sm">Arduino</span>
+              <span class="chip-sm">Embedded Systems</span>
+              <span class="chip-sm">Sensors</span>
+              <span class="chip-sm">OLED</span>
+              <span class="chip-sm">Adafruit_GFX</span>
+              <span class="chip-sm">Adafruit_SSD1306</span>
+            </div>
+
+            <ul>
+              <li>Designed and implemented an Arduino-based heart pulse monitoring system for real-time BPM.</li>
+              <li>Integrated hardware + software for accurate real-time health monitoring.</li>
+              <li>Calculated BPM via intervals between peaks; reset after 128 data points for accurate tracking.</li>
+              <li>Used Adafruit_GFX and Adafruit_SSD1306 libraries for OLED display management and graphics.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- EXPERIENCE -->
+  <div class="w3-content w3-padding-64" id="experience">
+    <div class="section-card">
+      <h2 class="w3-text-light-grey">Experience</h2>
+      <hr class="soft-hr">
+
+      <img src="assets/img/experience.jpg" class="experience-img" alt="Experience">
+
+      <p class="experience-role">Machine Learning Intern — Varcons Technologies</p>
+      <p class="experience-company">Aug 2023 – Sep 2023 · Remote</p>
+
+      <ul>
+        <li>
+          Assisted in developing and training machine learning models for predictive analysis, image classification,
+          segmentation, and recognition systems, ensuring models performed effectively in real-world scenarios.
+        </li>
+        <li>
+          Worked on data preprocessing, including cleaning and feature engineering, to prepare datasets for optimal
+          model training and performance.
+        </li>
+        <li>Wrote and optimized code for efficient model training.</li>
+        <li>
+          Collaborated with cross-functional teams to implement machine learning solutions into production systems,
+          focusing on maintaining ethical AI practices and adhering to industry standards.
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ✅ (ADDED) PUBLICATIONS SECTION -->
+  <div class="w3-content w3-padding-64" id="publications">
+    <div class="section-card">
+      <h2 class="w3-text-light-grey">Publications</h2>
+      <hr class="soft-hr">
+
+      <div class="pub-item">
+        <i class="fa fa-file-text-o w3-xxlarge w3-text-white"></i>
+        <p class="pub-title">“Agri guard Harnessing Machine Learning to Prevent Agricultural Distress”</p>
+        <p class="pub-venue">
+          IEEE Symposium on Machine Learning and Computational Intelligence (MLCI 2024)
+        </p>
+        <a class="pub-link"
+           href="https://drive.google.com/file/d/13ZKMI2tZ-Qck66BtVXrNsbs1GBGQ93A4/view?usp=sharing"
+           target="_blank" rel="noreferrer">
+          <i class="fa fa-external-link"></i> View Publication
+        </a>
+      </div>
+
+      <div class="pub-item">
+        <i class="fa fa-file-text-o w3-xxlarge w3-text-white"></i>
+        <p class="pub-title">“PhishGuard AI: Intelligent Detection of Phishing Attacks Using Hybrid Machine Learning Models”</p>
+        <p class="pub-venue">
+          International Journal of Cyber Defense and Digital Forensics (IJCDDF 2024)
+        
+      </div>
+
+    </div>
+  </div>
+
+  
+  <!-- CONTACT -->
+<div class="w3-content w3-padding-64 w3-text-grey" id="contact">
+  <div class="section-card">
+    <h2 class="w3-text-light-grey">Get in Touch</h2>
+    <hr class="soft-hr">
+
+    <div class="w3-row-padding">
+
+      <!-- LEFT: CONTACT INFO -->
+      <div class="w3-half w3-margin-bottom">
+        <p style="font-size:1.15rem;">
+          <i class="fa fa-map-marker w3-text-white"></i>
+          <b>Location</b><br>
+          Virginia, Fairfax, United States
+        </p>
+
+        <p style="font-size:1.15rem;">
+          <i class="fa fa-envelope w3-text-white"></i>
+          <b>Email</b><br>
+          <a href="mailto:alnu6@gmu.edu" style="color:#eaeaea;">alnu6@gmu.edu</a><br>
+          <a href="mailto:aliyakouserrf@gmail.com" style="color:#eaeaea;">aliyakouserrf@gmail.com</a>
+        </p>
+
+        <p style="font-size:1.15rem;">
+          <i class="fa fa-phone w3-text-white"></i>
+          <b>Phone</b><br>
+          <a href="tel:+15716040960" style="color:#eaeaea;">+1 571-604-0960</a><br>
+          <a href="tel:+919901819705" style="color:#eaeaea;">+91 99018-19705</a>
+        </p>
+
+        <p style="font-size:1.15rem;">
+          <i class="fa fa-linkedin w3-text-white"></i>
+          <b>LinkedIn</b><br>
+          <a href="https://www.linkedin.com/in/aliyakouserr"
+             target="_blank"
+             style="color:#eaeaea;">
+            linkedin.com/in/aliyakouserr
+          </a>
+        </p>
+      </div>
+
+      <!-- RIGHT: CONTACT FORM -->
+      <div class="w3-half">
+        <form
+          action="https://formspree.io/f/YOUR_FORM_ID"
+          method="POST"
+        >
+          <p>
+            <input class="w3-input w3-dark-grey w3-border-0 w3-round"
+                   type="text"
+                   name="name"
+                   placeholder="Your Name"
+                   required>
+          </p>
+
+          <p>
+            <input class="w3-input w3-dark-grey w3-border-0 w3-round"
+                   type="email"
+                   name="email"
+                   placeholder="Your Email"
+                   required>
+          </p>
+
+          <p>
+            <textarea class="w3-input w3-dark-grey w3-border-0 w3-round"
+                      name="message"
+                      rows="4"
+                      placeholder="Your Message"
+                      required></textarea>
+          </p>
+
+          <p>
+            <button class="primary-btn" type="submit">
+              <i class="fa fa-paper-plane"></i> Send Message
+            </button>
+          </p>
+        </form>
+
+        <p style="font-size:0.9rem; color:#bdbdbd;">
+          Messages are delivered securely via Formspree.
+        </p>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+
+</div>
+
+<script>
+  /* Mouse-follow glow */
+  const glow = document.getElementById("cursorGlow");
+  let gx = window.innerWidth * 0.5;
+  let gy = window.innerHeight * 0.35;
+  let tx = gx, ty = gy;
+
+  function animateGlow() {
+    gx += (tx - gx) * 0.12;
+    gy += (ty - gy) * 0.12;
+    glow.style.left = gx + "px";
+    glow.style.top = gy + "px";
+    requestAnimationFrame(animateGlow);
+  }
+
+  window.addEventListener("mousemove", (e) => {
+    tx = e.clientX;
+    ty = e.clientY;
+    glow.style.opacity = "0.8";
+  });
+
+  window.addEventListener("touchmove", (e) => {
+    if (!e.touches || !e.touches[0]) return;
+    tx = e.touches[0].clientX;
+    ty = e.touches[0].clientY;
+    glow.style.opacity = "0.75";
+  }, { passive: true });
+
+  window.addEventListener("mouseleave", () => {
+    glow.style.opacity = "0.55";
+    tx = window.innerWidth * 0.5;
+    ty = window.innerHeight * 0.35;
+  });
+
+  animateGlow();
+
+  /* Hero particles */
+  const canvas = document.getElementById("particles");
+  const ctx = canvas.getContext("2d");
+
+  function resizeCanvas() {
+    const parent = canvas.parentElement;
+    canvas.width = parent.clientWidth;
+    canvas.height = parent.clientHeight;
+  }
+
+  let particles = [];
+  function initParticles() {
+    const count = Math.floor((canvas.width * canvas.height) / 18000);
+    particles = Array.from({ length: Math.max(35, Math.min(90, count)) }, () => ({
+      x: Math.random() * canvas.width,
+      y: Math.random() * canvas.height,
+      r: 1 + Math.random() * 2.2,
+      vx: (Math.random() - 0.5) * 0.55,
+      vy: (Math.random() - 0.5) * 0.55,
+      a: 0.22 + Math.random() * 0.30
+    }));
+  }
+
+  function draw() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    for (const p of particles) {
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(255,255,255,${p.a})`;
+      ctx.fill();
+    }
+
+    for (let i = 0; i < particles.length; i++) {
+      for (let j = i + 1; j < particles.length; j++) {
+        const a = particles[i];
+        const b = particles[j];
+        const dx = a.x - b.x;
+        const dy = a.y - b.y;
+        const dist = Math.sqrt(dx * dx + dy * dy);
+        if (dist < 120) {
+          const alpha = (1 - dist / 120) * 0.16;
+          ctx.strokeStyle = `rgba(255,255,255,${alpha})`;
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.moveTo(a.x, a.y);
+          ctx.lineTo(b.x, b.y);
+          ctx.stroke();
+        }
+      }
+    }
+
+    for (const p of particles) {
+      p.x += p.vx;
+      p.y += p.vy;
+      if (p.x < 0) p.x = canvas.width;
+      if (p.x > canvas.width) p.x = 0;
+      if (p.y < 0) p.y = canvas.height;
+      if (p.y > canvas.height) p.y = 0;
+    }
+
+    requestAnimationFrame(draw);
+  }
+
+  window.addEventListener("resize", () => {
+    resizeCanvas();
+    initParticles();
+  });
+
+  resizeCanvas();
+  initParticles();
+  draw();
+</script>
+
+</body>
+</html>

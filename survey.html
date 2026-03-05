@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>Quick Survey</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <!-- W3.CSS -->
+  <link rel="stylesheet" href="https://www.w3schools.com/w3css/4/w3.css" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Montserrat" />
+  <style>
+    body,h1,h2,h3,h4,h5 {font-family: "Montserrat", sans-serif;}
+    .req::after { content:" *"; color:#f44336; }
+  </style>
+</head>
+
+<body class="w3-black">
+
+  <!-- Top bar -->
+  <div class="w3-bar w3-black w3-card">
+    <a href="index.html" class="w3-bar-item w3-button w3-hover-grey">Home</a>
+    <span class="w3-bar-item w3-text-grey">Survey</span>
+  </div>
+
+  <div class="w3-content w3-padding-64" style="max-width:900px">
+
+    <div class="w3-card w3-dark-grey w3-padding-large w3-round-large">
+      <h1 class="w3-text-white">Student Survey</h1>
+      <p class="w3-text-light-grey">Please complete the form below.</p>
+
+      <div id="msg" class="w3-panel w3-hide"></div>
+
+      <form id="surveyForm" class="w3-container" novalidate>
+        <div class="w3-row-padding">
+          <div class="w3-half">
+            <label class="w3-text-white req">First Name</label>
+            <input class="w3-input w3-white" name="firstName" required>
+          </div>
+          <div class="w3-half">
+            <label class="w3-text-white req">Last Name</label>
+            <input class="w3-input w3-white" name="lastName" required>
+          </div>
+        </div>
+
+        <label class="w3-text-white req">Street Address</label>
+        <input class="w3-input w3-white" name="street" required>
+
+        <div class="w3-row-padding">
+          <div class="w3-third">
+            <label class="w3-text-white req">City</label>
+            <input class="w3-input w3-white" name="city" required>
+          </div>
+          <div class="w3-third">
+            <label class="w3-text-white req">State</label>
+            <input class="w3-input w3-white" name="state" required>
+          </div>
+          <div class="w3-third">
+            <label class="w3-text-white req">Zip</label>
+            <input class="w3-input w3-white" name="zip" required pattern="\\d{5}(-\\d{4})?">
+          </div>
+        </div>
+
+        <div class="w3-row-padding">
+          <div class="w3-half">
+            <label class="w3-text-white req">Telephone</label>
+            <input class="w3-input w3-white" name="phone" required>
+          </div>
+          <div class="w3-half">
+            <label class="w3-text-white req">Email</label>
+            <input class="w3-input w3-white" type="email" name="email" required>
+          </div>
+        </div>
+
+        <label class="w3-text-white req">Date of Survey</label>
+        <input class="w3-input w3-white" type="date" name="date" required>
+
+        <hr class="w3-border-grey">
+
+        <h3 class="w3-text-white">What did you like most?</h3>
+        <p class="w3-text-light-grey">(Select all that apply)</p>
+
+        <p>
+          <input class="w3-check" type="checkbox" name="likes" value="students"> <label class="w3-text-white">Students</label><br>
+          <input class="w3-check" type="checkbox" name="likes" value="location"> <label class="w3-text-white">Location</label><br>
+          <input class="w3-check" type="checkbox" name="likes" value="campus"> <label class="w3-text-white">Campus</label><br>
+          <input class="w3-check" type="checkbox" name="likes" value="atmosphere"> <label class="w3-text-white">Atmosphere</label><br>
+          <input class="w3-check" type="checkbox" name="likes" value="dorms"> <label class="w3-text-white">Dorm Rooms</label><br>
+          <input class="w3-check" type="checkbox" name="likes" value="sports"> <label class="w3-text-white">Sports</label>
+        </p>
+
+        <h3 class="w3-text-white">How did you become interested?</h3>
+        <p>
+          <input class="w3-radio" type="radio" name="interest" value="friends" checked> <label class="w3-text-white">Friends</label><br>
+          <input class="w3-radio" type="radio" name="interest" value="television"> <label class="w3-text-white">Television</label><br>
+          <input class="w3-radio" type="radio" name="interest" value="internet"> <label class="w3-text-white">Internet</label><br>
+          <input class="w3-radio" type="radio" name="interest" value="other"> <label class="w3-text-white">Other</label>
+        </p>
+
+        <label class="w3-text-white">Likelihood of recommending</label>
+        <select class="w3-select w3-white" name="recommend">
+          <option value="Very Likely">Very Likely</option>
+          <option value="Likely">Likely</option>
+          <option value="Unlikely">Unlikely</option>
+        </select>
+
+        <label class="w3-text-white req">Raffle (10+ numbers 1–100, comma-separated)</label>
+        <input class="w3-input w3-white" id="raffle" required
+               placeholder="5, 12, 33, 47, 50, 61, 72, 81, 90, 100">
+
+        <label class="w3-text-white">Comments</label>
+        <textarea class="w3-input w3-white" name="comments" rows="4" placeholder="Your feedback..."></textarea>
+
+        <div class="w3-margin-top">
+          <button type="submit" class="w3-button w3-white w3-padding-large w3-round-large">Submit</button>
+          <button type="reset" class="w3-button w3-grey w3-padding-large w3-round-large">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const form = document.getElementById("surveyForm");
+    const msg = document.getElementById("msg");
+    const raffleEl = document.getElementById("raffle");
+
+    function show(type, text) {
+      msg.className = "w3-panel w3-" + type;
+      msg.textContent = text;
+      msg.classList.remove("w3-hide");
+      msg.scrollIntoView({behavior:"smooth", block:"center"});
+    }
+
+    function parseRaffle(raw) {
+      const parts = raw.split(",").map(x => x.trim()).filter(Boolean);
+      if (parts.length < 10) return { ok:false, err:"Enter at least 10 numbers in the raffle field." };
+
+      const nums = [];
+      for (const p of parts) {
+        const n = Number(p);
+        if (!Number.isInteger(n) || n < 1 || n > 100) {
+          return { ok:false, err:"Raffle values must be whole numbers between 1 and 100." };
+        }
+        nums.push(n);
+      }
+      return { ok:true, nums };
+    }
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+
+      if (!form.checkValidity()) {
+        show("red", "Please fill all required fields correctly.");
+        return;
+      }
+
+      const r = parseRaffle(raffleEl.value);
+      if (!r.ok) {
+        show("red", r.err);
+        return;
+      }
+
+      const avg = r.nums.reduce((a,b)=>a+b,0) / r.nums.length;
+
+      if (avg >= 50) {
+        show("green", `Submitted! Your raffle average is ${avg.toFixed(2)}. You win a free movie ticket!`);
+      } else {
+        show("blue", `Submitted! Your raffle average is ${avg.toFixed(2)}. Thanks for participating.`);
+      }
+    });
+  </script>
+</body>
+</html>
